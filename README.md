@@ -1,51 +1,54 @@
-# Premium Next.js 16 E-Commerce Platform
+# Next Ecommerce
 
-A state-of-the-art e-commerce web application built using **Next.js 16**, **React 19**, **Prisma**, **PostgreSQL (Neon)**, **Better Auth**, and **Stripe**. The project features a premium, animated design utilizing **Tailwind CSS v4** and **Framer Motion**, offering a seamless desktop-to-mobile shopping experience.
+A full e-commerce web application built with **Next.js 16**, **React 19**, **Prisma**, **PostgreSQL (Neon)**, **Better Auth** and **Stripe**. It has a customer storefront, a Stripe checkout, account pages, and an admin dashboard.
 
----
+**Live site:** [ecommerce-three-omega-39.vercel.app](https://ecommerce-three-omega-39.vercel.app)
 
-## 🌟 Core Features
+![Next Ecommerce storefront](public/screenshots/home.webp)
 
-### 🛍️ Shopping Experience
-*   **Curated Catalog**: Search and filter products by categories and customized collections.
-*   **Persistent Shopping Cart**: A fully reactive client-side cart built using Zustand, integrated with checkout flows.
-*   **Database-Backed Wishlist**: Save favorite items to a database-backed wishlist. Instantly add to cart or remove items with smooth slide-and-fade Framer Motion animations.
-*   **Secure Stripe Checkout**: Complete checkouts securely via Stripe, supporting real-time webhooks and success confirmations.
+*The storefront landing page of the live site.*
 
-### 🔐 Authentication & Accounts
-*   **Better Auth Integration**: Secured password credentials and OAuth (Google Login) support.
-*   **User Roles**: Role-based access control splitting standard shoppers (`USER`) and administrators (`ADMIN`).
-*   **Profile Center**: Customers can manage their credentials and view past order histories.
+## Features
 
-### 📊 Administrative Dashboard
-*   **Metrics Suite**: Dynamic stat cards displaying total settled revenue, completed sales, registered customers, and catalog stock counts.
-*   **Interactive Trend Charting**: A custom-drawn, animated SVG line chart plotting daily revenue trends over the last 7 days.
-*   **Categorization Distribution**: Real-time progress bars indicating how products are distributed across inventory categories.
-*   **Recent Transaction Logs**: A status-pill table logging the most recent transactions, order amounts, and payment statuses.
+### Shopping
+- **Catalog:** search and filter products by category and curated collections.
+- **Cart:** a client-side cart built with Zustand, connected to checkout.
+- **Wishlist:** saved to the database, with animated add and remove.
+- **Stripe checkout:** Stripe Checkout and webhooks for payment confirmation.
 
----
+### Accounts and auth
+- **Better Auth:** email and password sign-in plus Google sign-in.
+- **Roles:** shoppers (`USER`) and administrators (`ADMIN`).
+- **Profile:** customers can change their details and see past orders.
 
-## 🛠️ Technology Stack
+### Admin dashboard
+- Stat cards for settled revenue, completed sales, registered customers and stock.
+- An animated SVG line chart of daily revenue for the last 7 days.
+- Category progress bars and a table of recent transactions.
 
-*   **Framework**: Next.js 16.1 (App Router, React 19)
-*   **Database ORM**: Prisma Client 7.5
-*   **Database Provider**: PostgreSQL (Neon Serverless)
-*   **Authentication**: Better Auth 1.5
-*   **Styling & Theming**: Tailwind CSS v4 with custom OKLCH color variables (Indigo-Violet & Cosmic Space Slate theme)
-*   **Animations**: Framer Motion 12 & Lucide-react icons
-*   **State Management**: Zustand 5 (persistent storage)
-*   **Payment Processor**: Stripe API & Elements
-*   **Image Storage**: Cloudinary (next-cloudinary)
+## Tech stack
 
----
+| Layer | Technology |
+|---|---|
+| Framework | Next.js 16.1 (App Router), React 19 |
+| Database | PostgreSQL on Neon, Prisma Client 7.5 |
+| Auth | Better Auth 1.5 |
+| Payments | Stripe API and Elements |
+| Images | Cloudinary (`next-cloudinary`) |
+| Styling | Tailwind CSS v4, Framer Motion 12, lucide-react |
+| State | Zustand 5 (persistent cart) |
 
-## 🚀 Getting Started
+## Getting started
 
 ### 1. Prerequisites
-Ensure you have [Node.js](https://nodejs.org) (v18+ recommended) installed.
 
-### 2. Environment Setup
-Create a `.env` file in the root directory (refer to `.env` template values):
+- [Node.js](https://nodejs.org) 18 or later
+- A PostgreSQL database (for example Neon), a Stripe account, and a Cloudinary account
+
+### 2. Environment
+
+Create a `.env` file in the project root with these values:
+
 ```env
 DATABASE_URL=postgresql://<user>:<password>@<host>/neondb?sslmode=require
 DATABASE_URL_UNPOOLED=postgresql://<user>:<password>@<host>/neondb?sslmode=require
@@ -53,80 +56,73 @@ BETTER_AUTH_SECRET=your_auth_secret_key
 BETTER_AUTH_URL=http://localhost:3000
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 
-# Stripe credentials
+# Stripe
 STRIPE_PUBLISHABLE_KEY=pk_test_...
 STRIPE_SECRET_KEY=sk_test_...
 NEXT_PUBLIC_STRIPE_KEY=pk_test_...
 
-# Cloudinary credentials
+# Cloudinary
 CLOUDINARY_URL=cloudinary://...
-NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=dkp...
+NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=your_cloud_name
 
-# Admin credentials
+# Admin setup
 SETUP_SECRET=your_admin_setup_secret
 ```
 
-### 3. Install Dependencies
+### 3. Install and set up
+
 ```bash
 npm install
-```
-
-### 4. Database Setup & Sync
-Generate the Prisma client and sync the schema with your serverless PostgreSQL database:
-```bash
 npx prisma db push
 ```
 
-### 5. Running the Application
-Start the local development server:
+### 4. Run it
+
 ```bash
 npm run dev
 ```
-Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
 
----
+Open [http://localhost:3000](http://localhost:3000).
 
-## 🛡️ Administrative Privilege Setup
+## Making an admin user
 
-To access the Admin Panel at `/admin`:
-1.  Sign up for a standard user account on the store.
-2.  Run the administrative promotion script in your terminal, providing your account email:
-    ```bash
-    npx ts-node scripts/promote-admin.ts your-email@example.com
-    ```
-3.  Refresh your session to load the updated `ADMIN` role.
+To open the admin panel at `/admin`:
 
----
+1. Sign up as a normal user in the store.
+2. Promote your account with its email:
 
-## 📂 Project Architecture
+   ```bash
+   npx tsx scripts/promote-admin.ts your-email@example.com
+   ```
+
+3. Sign out and sign in again so your session picks up the `ADMIN` role.
+
+## Project structure
 
 ```
-├── app/
-│   ├── (admin)/            # Admin Panel views & layouts (/admin)
-│   ├── (setup)/            # Initial configuration routes
-│   ├── (shop)/             # Customer-facing shopping views (Cart, Wishlist, nextHub)
-│   ├── api/                # Route handlers (admin stats, user orders, wishlist, Stripe checkout)
-│   ├── globals.css         # Styling system & OKLCH color definitions
-│   └── layout.tsx          # Root HTML layout and providers wrapper
-├── components/
-│   ├── adminCom/           # Admin-specific components (App Sidebar)
-│   ├── nextHubCom/         # Shop section blocks (Hero, Collections, Newsletter)
-│   ├── pagecomponents/     # Layout scaffolding (Navbar, Footer, UserAccountNav)
-│   ├── ui/                 # Shadcn/ui core primitives
-│   └── uiComponents/       # Premium custom widgets (ProductCard, SVG Chart, Transitions)
-├── hooks/                  # Custom react-hooks & Zustand state stores (useCart, useWishlist)
-├── lib/                    # Library adapters (Prisma client, Stripe client, Auth wrappers)
-├── prisma/                 # Database schema models
-└── scripts/                # Utility scripts (Prisma validations, admin promotion tools)
+app/
+  (admin)/            # Admin panel views and layout (/admin)
+  (setup)/            # First-run setup routes
+  (shop)/             # Storefront (cart, wishlist, home)
+  api/                # Route handlers (admin stats, orders, wishlist, Stripe checkout)
+  globals.css         # Theme variables and styles
+  layout.tsx          # Root layout and providers
+components/
+  adminCom/           # Admin components (sidebar)
+  nextHubCom/         # Storefront sections (hero, collections, newsletter)
+  pagecomponents/     # Layout parts (nav, footer, account menu)
+  ui/                 # shadcn/ui primitives
+  uiComponents/       # Product card, SVG chart, transitions
+hooks/                # Hooks and Zustand stores (cart, wishlist)
+lib/                  # Prisma client, Stripe client, auth helpers
+prisma/               # Database schema
+scripts/              # Admin promotion and other tools
 ```
 
----
+## Theme
 
-## 🎨 Visual System & Animations
+Styles and color variables live in `app/globals.css`. The theme uses an indigo-violet primary color on a deep slate background in dark mode, and a soft white background in light mode. Framer Motion drives the chart line, wishlist animations and page transitions.
 
-The platform features a **custom styling system** defined inside `globals.css`:
-*   **Color Theme**: Zero-chroma black and white palettes have been replaced by a premium **Indigo-Violet primary color** combined with an elegant **Cosmic Slate-Blue background** in dark mode, and soft slate-white in light mode.
-*   **Animations**: Core components utilize `framer-motion` for entry/exit visual effects:
-    *   *SVG Chart Line*: Draws the trend line dynamically using `pathLength` motion paths.
-    *   *Wishlist cards*: Unmount with layout-reordering and fade-out animations.
-    *   *Transitions*: Route pages slide into place, ensuring fluid navigation.
+## License
+
+MIT — see [LICENSE](./LICENSE).
